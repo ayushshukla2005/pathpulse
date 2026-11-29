@@ -6,10 +6,11 @@ import { useGlassFallback } from "./use-glass-fallback";
 
 export interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
   fallback?: boolean;
+  gradientBorder?: boolean;
 }
 
 const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
-  ({ className, fallback, ...props }, ref) => {
+  ({ className, fallback, gradientBorder = false, ...props }, ref) => {
     const isFallback = useGlassFallback(fallback);
 
     return (
@@ -19,7 +20,9 @@ const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
           "rounded-lg border p-6 transition-colors",
           isFallback
             ? "glass-fallback bg-[var(--card)] border-2 border-[var(--border)] text-[var(--card-foreground)] shadow-none backdrop-blur-none"
-            : "glass-card bg-[var(--glass-surface)] border-[var(--glass-border)] text-[var(--foreground)] shadow-[var(--glass-shadow)] backdrop-blur-[var(--glass-blur)]",
+            : gradientBorder
+              ? "glass-card glass-card-gradient text-[var(--foreground)] shadow-[var(--glass-shadow)] backdrop-blur-[var(--glass-blur)]"
+              : "glass-card bg-[var(--glass-surface)] border-[var(--glass-border)] text-[var(--foreground)] shadow-[var(--glass-shadow)] backdrop-blur-[var(--glass-blur)]",
           className,
         )}
         {...props}

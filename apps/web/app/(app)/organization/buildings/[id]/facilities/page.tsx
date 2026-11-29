@@ -111,7 +111,7 @@ function FacilityRow({
               id={`status-${facility.id}`}
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value as OperationalStatus)}
-              className="rounded-md border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-xs font-medium text-[var(--foreground)]"
+              className="glass-select rounded-md px-2 py-1 text-xs font-medium text-[var(--foreground)]"
             >
               <option value="OPERATIONAL">Operational</option>
               <option value="OUT_OF_SERVICE">Out of Service</option>
@@ -127,7 +127,7 @@ function FacilityRow({
               id={`level-${facility.id}`}
               value={selectedLevel}
               onChange={(e) => setSelectedLevel(e.target.value as VerificationLevel)}
-              className="rounded-md border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-xs font-medium text-[var(--foreground)]"
+              className="glass-select rounded-md px-2 py-1 text-xs font-medium text-[var(--foreground)]"
             >
               <option value="CONFIRMED">Confirmed</option>
               <option value="UNVERIFIED">Unverified</option>

@@ -22,7 +22,7 @@ import {
   createReport,
   uploadPhotoToPresignedUrl,
 } from "@/lib/api/reports";
-import { GlassCard, GlassButton } from "@/components/ui/glass";
+import { GlassCard, GlassButton, GlassSelect } from "@/components/ui/glass";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -452,26 +452,25 @@ export function ReportForm() {
         <GlassCard className="p-6 space-y-4">
           <div className="space-y-2">
             <Label htmlFor="barrier-category">Barrier Category *</Label>
-            <select
+            <GlassSelect
               id="barrier-category"
               name="category"
               value={category}
               onChange={(e) => setCategory(e.target.value as ReportCategory)}
-              className="w-full h-11 px-3 py-2 rounded-md border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[var(--foreground)] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               {REPORT_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
                   {REPORT_CATEGORY_LABELS[cat]}
                 </option>
               ))}
-            </select>
+            </GlassSelect>
           </div>
         </GlassCard>
 
         <GlassCard className="p-6 space-y-4">
           <div className="space-y-2">
             <Label htmlFor="venue-select">Venue *</Label>
-            <select
+            <GlassSelect
               id="venue-select"
               name="venueId"
               value={venueId}
@@ -480,7 +479,6 @@ export function ReportForm() {
                 setFacilityId("");
               }}
               disabled={isLoadingVenues}
-              className="w-full h-11 px-3 py-2 rounded-md border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[var(--foreground)] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               <option value="">-- Select a Venue --</option>
               {venues.map((v) => (
@@ -488,18 +486,17 @@ export function ReportForm() {
                   {v.name} ({v.category})
                 </option>
               ))}
-            </select>
+            </GlassSelect>
           </div>
 
           {availableFacilities.length > 0 && (
             <div className="space-y-2">
               <Label htmlFor="facility-select">Facility (Optional)</Label>
-              <select
+              <GlassSelect
                 id="facility-select"
                 name="facilityId"
                 value={facilityId}
                 onChange={(e) => setFacilityId(e.target.value)}
-                className="w-full h-11 px-3 py-2 rounded-md border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[var(--foreground)] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
               >
                 <option value="">-- Entire venue or general area --</option>
                 {availableFacilities.map((fac) => (
@@ -507,7 +504,7 @@ export function ReportForm() {
                     {fac.name} ({fac.facility_type})
                   </option>
                 ))}
-              </select>
+              </GlassSelect>
             </div>
           )}
 

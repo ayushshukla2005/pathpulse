@@ -35,6 +35,14 @@
   --glass-blur: 16px;
   --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   --header-surface: rgba(20, 28, 46, 0.45);
+  --gradient-primary: linear-gradient(135deg, #22d3ee 0%, #38bdf8 50%, #818cf8 100%);
+  --gradient-accent: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  --gradient-border: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(34, 211, 238, 0.3) 50%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
 }
 
 [data-theme="light"] {
@@ -62,6 +70,14 @@
   --glass-blur: 16px;
   --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.6), 0 8px 32px 0 rgba(31, 38, 135, 0.08);
   --header-surface: rgba(255, 255, 255, 0.55);
+  --gradient-primary: linear-gradient(135deg, #0369a1 0%, #0284c7 50%, #4f46e5 100%);
+  --gradient-accent: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+  --gradient-border: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.18) 0%,
+    rgba(2, 132, 199, 0.22) 50%,
+    rgba(15, 23, 42, 0.06) 100%
+  );
 }
 
 [data-theme="high-contrast"] {
@@ -89,6 +105,9 @@
   --glass-blur: 0px;
   --glass-shadow: none;
   --header-surface: var(--card);
+  --gradient-primary: #ffff00;
+  --gradient-accent: #ffff00;
+  --gradient-border: #ffffff;
 }
 
 html {
@@ -153,6 +172,7 @@ header.glass-panel {
     --glass-blur: 0px;
     --glass-shadow: none;
     --header-surface: var(--card);
+    --gradient-border: var(--border);
   }
   .glass-fallback,
   .glass-card,
@@ -161,8 +181,13 @@ header.glass-panel {
   .glass-input,
   .glass-badge,
   .glass-checkbox,
+  .glass-select,
+  .glass-scroll-area,
+  .glass-card-gradient,
+  .gradient-border,
   header.glass-panel {
     background-color: var(--card) !important;
+    background-image: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     border-color: var(--border) !important;
@@ -178,12 +203,84 @@ header.glass-panel {
 [data-theme="high-contrast"] .glass-input,
 [data-theme="high-contrast"] .glass-badge,
 [data-theme="high-contrast"] .glass-checkbox,
+[data-theme="high-contrast"] .glass-select,
+[data-theme="high-contrast"] .glass-scroll-area,
+[data-theme="high-contrast"] .glass-card-gradient,
+[data-theme="high-contrast"] .gradient-border,
 [data-theme="high-contrast"] header.glass-panel {
   background-color: var(--card) !important;
+  background-image: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border-color: var(--border) !important;
   box-shadow: none !important;
+}
+
+.glass-card-gradient,
+.gradient-border {
+  border-width: 1px;
+  border-style: solid;
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--glass-surface), var(--glass-surface)), var(--gradient-border);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.glass-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-foreground) transparent;
+}
+
+.glass-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.glass-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.glass-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--muted-foreground);
+  border-radius: 9999px;
+}
+
+.glass-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--foreground);
+}
+
+[data-theme="high-contrast"] .glass-scrollbar {
+  scrollbar-color: var(--border) transparent;
+}
+
+[data-theme="high-contrast"] .glass-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+}
+
+.glass-select {
+  background-color: var(--glass-surface);
+  color: var(--foreground);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.glass-link {
+  text-underline-offset: 4px;
+  border-radius: var(--radius);
+  transition-property: background-color, color, text-decoration-color;
+  transition-duration: 200ms;
+}
+
+.glass-link:hover {
+  background-color: var(--glass-surface);
+  text-decoration-line: underline;
+}
+
+.glass-link:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .shimmer-skeleton {

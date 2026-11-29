@@ -1,6 +1,6 @@
 import { RADIUS_OPTIONS } from "@pathpulse/validation";
 import { Filter } from "lucide-react";
-import { GlassCheckbox, GlassPanel } from "@/components/ui/glass";
+import { GlassCheckbox, GlassPanel, GlassSelect } from "@/components/ui/glass";
 
 interface FilterPanelProps {
   category: string;
@@ -57,12 +57,11 @@ export function FilterPanel({
           >
             Category
           </label>
-          <select
+          <GlassSelect
             id="venue-category-filter"
             name="category"
             value={category}
             onChange={(e) => onCategoryChange(e.target.value)}
-            className="w-full rounded-md border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
           >
             <option value="">All Categories</option>
             {categories.map((cat) => (
@@ -70,7 +69,7 @@ export function FilterPanel({
                 {cat.charAt(0) + cat.slice(1).toLowerCase()}
               </option>
             ))}
-          </select>
+          </GlassSelect>
         </div>
 
         <div>
@@ -80,19 +79,18 @@ export function FilterPanel({
           >
             Search Radius
           </label>
-          <select
+          <GlassSelect
             id="venue-radius-filter"
             name="radiusMeters"
             value={radiusMeters}
             onChange={(e) => onRadiusChange(Number(e.target.value))}
-            className="w-full rounded-md border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
           >
             {RADIUS_OPTIONS.map((meters) => (
               <option key={meters} value={meters}>
                 {meters >= 1000 ? `${meters / 1000} km` : `${meters} m`}
               </option>
             ))}
-          </select>
+          </GlassSelect>
         </div>
 
         <div className="sm:col-span-2 lg:col-span-1 pt-1">

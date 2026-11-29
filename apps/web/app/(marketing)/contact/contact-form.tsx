@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { submitFeedback } from "@/lib/api/feedback";
+import { GlassSelect } from "@/components/ui/glass";
 
 export function ContactForm() {
   const [category, setCategory] = useState("GENERAL");
@@ -82,17 +83,16 @@ export function ContactForm() {
             >
               Feedback Category
             </label>
-            <select
+            <GlassSelect
               id="feedback-category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-md border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--ring)]"
             >
               <option value="GENERAL">General Inquiry</option>
               <option value="ACCESSIBILITY">Accessibility Feedback</option>
               <option value="BUG">Technical Bug / Issue</option>
               <option value="SUGGESTION">Feature Suggestion</option>
-            </select>
+            </GlassSelect>
           </div>
 
           <div>

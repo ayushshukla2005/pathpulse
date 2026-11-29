@@ -7,8 +7,7 @@ import { getVenueById } from "@/lib/api/venues";
 import { formatSourceText } from "@/lib/utils";
 import { FacilityGroup } from "@/components/venues/facility-group";
 import { VerificationPopover } from "@/components/venues/verification-popover";
-import { Button } from "@/components/ui/button";
-import { GlassCard } from "@/components/ui/glass";
+import { GlassButton, GlassCard } from "@/components/ui/glass";
 import {
   AlertCircle,
   ArrowLeft,
@@ -80,15 +79,15 @@ export default function VenueDetailPage({ params }: VenuePageProps) {
           <p className="mt-2 text-sm text-[var(--muted-foreground)]">
             {error instanceof Error ? error.message : "The requested venue could not be retrieved."}
           </p>
-          <Button
+          <GlassButton
             type="button"
-            variant="outline"
+            variant="secondary"
             onClick={() => refetch()}
-            className="mt-6 inline-flex items-center gap-2"
+            className="mt-6 inline-flex items-center gap-2 min-h-[36px]"
           >
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
             <span>Retry</span>
-          </Button>
+          </GlassButton>
         </div>
       </main>
     );
@@ -204,25 +203,96 @@ export default function VenueDetailPage({ params }: VenuePageProps) {
               </h2>
             </div>
 
-            <ul role="list" className="grid gap-3 sm:grid-cols-2">
+            <ul role="list" className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
               {venue.buildings.map((building) => (
-                <li
-                  key={building.id}
-                  className="flex items-center justify-between rounded-md border-2 border-[var(--border)] bg-[var(--background)] p-3"
-                >
-                  <div>
-                    <h3 className="font-semibold text-[var(--foreground)]">{building.name}</h3>
-                    {building.building_code && (
-                      <span className="text-xs text-[var(--muted-foreground)]">
-                        Code: {building.building_code}
-                      </span>
-                    )}
-                  </div>
+                <li key={building.id} className="relative group">
                   <Link
                     href={`/buildings/${building.id}/floors`}
-                    className="min-h-[24px] min-w-[24px] inline-flex items-center justify-center rounded-md border border-[var(--primary)] bg-[var(--primary)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                    className="flex flex-col items-center justify-between p-4 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface)] hover:border-[var(--primary)] hover:bg-[var(--primary)]/5 transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 min-h-[140px] w-full"
                   >
-                    View Floors
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      className="h-16 w-16 text-[var(--primary)] transition-transform group-hover:scale-105"
+                    >
+                      <rect
+                        x="14"
+                        y="22"
+                        width="52"
+                        height="48"
+                        rx="4"
+                        fill="var(--muted)"
+                        stroke="var(--border)"
+                        strokeWidth="2"
+                      />
+                      <rect
+                        x="22"
+                        y="30"
+                        width="10"
+                        height="10"
+                        rx="1"
+                        fill="var(--card)"
+                        stroke="var(--primary)"
+                        strokeWidth="1.5"
+                      />
+                      <rect
+                        x="48"
+                        y="30"
+                        width="10"
+                        height="10"
+                        rx="1"
+                        fill="var(--card)"
+                        stroke="var(--primary)"
+                        strokeWidth="1.5"
+                      />
+                      <rect
+                        x="22"
+                        y="46"
+                        width="10"
+                        height="10"
+                        rx="1"
+                        fill="var(--card)"
+                        stroke="var(--primary)"
+                        strokeWidth="1.5"
+                      />
+                      <rect
+                        x="48"
+                        y="46"
+                        width="10"
+                        height="10"
+                        rx="1"
+                        fill="var(--card)"
+                        stroke="var(--primary)"
+                        strokeWidth="1.5"
+                      />
+                      <path
+                        d="M 34 70 L 34 58 L 46 58 L 46 70"
+                        fill="var(--card)"
+                        stroke="var(--primary)"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M 10 22 L 40 8 L 70 22"
+                        stroke="var(--primary)"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <div className="mt-2 space-y-1">
+                      <h3 className="text-sm font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
+                        {building.name}
+                      </h3>
+                      {building.building_code && (
+                        <span className="block text-xs font-medium text-[var(--muted-foreground)]">
+                          Code: {building.building_code}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center text-xs font-semibold text-[var(--primary)] pt-1">
+                        View Floors &rarr;
+                      </span>
+                    </div>
                   </Link>
                 </li>
               ))}

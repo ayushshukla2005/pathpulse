@@ -49,7 +49,99 @@ export default function MarketingPage() {
               step-free routes, and tracks maintenance in real time.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 600 110"
+              fill="none"
+              className="mx-auto my-6 h-20 w-full max-w-lg text-[var(--primary)]"
+            >
+              <defs>
+                <linearGradient id="route-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.4" />
+                  <stop offset="50%" stopColor="var(--ring)" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.4" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 60 55 C 140 20, 200 90, 300 55 C 400 20, 460 90, 540 55"
+                stroke="url(#route-gradient)"
+                strokeWidth="3"
+                strokeDasharray="6 6"
+              />
+              <circle
+                cx="60"
+                cy="55"
+                r="16"
+                fill="var(--card)"
+                stroke="var(--primary)"
+                strokeWidth="2.5"
+              />
+              <circle cx="60" cy="55" r="6" fill="var(--primary)" />
+              <text
+                x="60"
+                y="90"
+                textAnchor="middle"
+                fill="currentColor"
+                fontSize="11"
+                fontWeight="600"
+              >
+                Start
+              </text>
+              <rect
+                x="282"
+                y="37"
+                width="36"
+                height="36"
+                rx="8"
+                fill="var(--card)"
+                stroke="var(--ring)"
+                strokeWidth="2.5"
+              />
+              <path
+                d="M 294 48 L 294 62 M 306 48 L 306 62 M 297 45 L 300 41 L 303 45 M 297 65 L 300 69 L 303 65"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <text
+                x="300"
+                y="90"
+                textAnchor="middle"
+                fill="currentColor"
+                fontSize="11"
+                fontWeight="600"
+              >
+                Lift
+              </text>
+              <circle
+                cx="540"
+                cy="55"
+                r="16"
+                fill="var(--card)"
+                stroke="var(--primary)"
+                strokeWidth="2.5"
+              />
+              <path
+                d="M 533 55 L 538 60 L 547 50"
+                stroke="var(--primary)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <text
+                x="540"
+                y="90"
+                textAnchor="middle"
+                fill="currentColor"
+                fontSize="11"
+                fontWeight="600"
+              >
+                Destination
+              </text>
+            </svg>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/explore"
                 className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base sm:text-lg font-bold text-[var(--primary-foreground)] shadow-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--ring)] transition-transform active:scale-95"
@@ -80,8 +172,11 @@ export default function MarketingPage() {
             </h2>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-3">
-            <GlassCard className="p-7 flex flex-col justify-between hover:border-cyan-500/40 transition-colors">
+          <div className="grid gap-8 grid-cols-1 md:grid-cols-2">
+            <GlassCard
+              gradientBorder
+              className="p-7 flex flex-col justify-between hover:border-cyan-500/40 transition-colors md:col-span-2"
+            >
               <div>
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400 mb-5">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
@@ -110,7 +205,10 @@ export default function MarketingPage() {
               </div>
             </GlassCard>
 
-            <GlassCard className="p-7 flex flex-col justify-between hover:border-sky-500/40 transition-colors">
+            <GlassCard
+              gradientBorder
+              className="p-7 flex flex-col justify-between hover:border-sky-500/40 transition-colors md:col-span-1"
+            >
               <div>
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 mb-5">
                   <Compass className="h-6 w-6" aria-hidden="true" />
@@ -130,7 +228,10 @@ export default function MarketingPage() {
               </div>
             </GlassCard>
 
-            <GlassCard className="p-7 flex flex-col justify-between hover:border-indigo-500/40 transition-colors">
+            <GlassCard
+              gradientBorder
+              className="p-7 flex flex-col justify-between hover:border-indigo-500/40 transition-colors md:col-span-1"
+            >
               <div>
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400 mb-5">
                   <Activity className="h-6 w-6" aria-hidden="true" />

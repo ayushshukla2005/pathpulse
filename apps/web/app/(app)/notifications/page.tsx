@@ -3,8 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
-import { GlassCard, GlassPagination } from "@/components/ui/glass";
+import { GlassButton, GlassCard, GlassPagination, GlassScrollArea } from "@/components/ui/glass";
 import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getNotifications, markNotificationRead } from "@/lib/api/notifications";
 
@@ -67,14 +66,14 @@ export default function NotificationsPage() {
           >
             <h1 className="text-xl font-bold">Error Loading Notifications</h1>
             <p className="mt-1 text-sm">{displayMessage}</p>
-            <Button
-              variant="outline"
+            <GlassButton
+              variant="secondary"
               size="sm"
-              className="mt-3"
+              className="mt-3 min-h-[36px]"
               onClick={() => queryClient.invalidateQueries({ queryKey: ["notifications"] })}
             >
               Retry
-            </Button>
+            </GlassButton>
           </div>
         </div>
       </main>
@@ -116,66 +115,68 @@ export default function NotificationsPage() {
             <p>You have no notifications yet.</p>
             <Link
               href="/reports/new"
-              className="inline-flex min-h-[24px] items-center text-sm font-semibold text-[var(--primary)] hover:underline"
+              className="inline-flex min-h-[24px] items-center text-sm font-semibold text-[var(--primary)] hover:underline glass-link"
             >
               Report an accessibility barrier
             </Link>
           </CardContent>
         </GlassCard>
       ) : (
-        <ul className="space-y-4" aria-label="Notifications list">
-          {items.map((item) => (
-            <li key={item.id}>
-              <GlassCard
-                className={`transition-colors border-2 ${
-                  !item.readAt ? "border-[var(--primary)]" : "border-[var(--border)]"
-                }`}
-              >
-                <CardHeader className="p-4 pb-2 flex flex-row items-start justify-between">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <CardTitle className="text-base font-bold text-[var(--foreground)]">
-                        {item.title}
-                      </CardTitle>
-                      {!item.readAt && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-primary text-primary-foreground">
-                          Unread
-                        </span>
-                      )}
+        <GlassScrollArea ariaLabel="Notifications list" className="p-3">
+          <ul className="space-y-4" aria-label="Notifications list">
+            {items.map((item) => (
+              <li key={item.id}>
+                <GlassCard
+                  className={`transition-colors border-2 ${
+                    !item.readAt ? "border-[var(--primary)]" : "border-[var(--border)]"
+                  }`}
+                >
+                  <CardHeader className="p-4 pb-2 flex flex-row items-start justify-between">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <CardTitle className="text-base font-bold text-[var(--foreground)]">
+                          {item.title}
+                        </CardTitle>
+                        {!item.readAt && (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-primary text-primary-foreground">
+                            Unread
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs text-[var(--muted-foreground)]">
+                        {new Date(item.createdAt).toLocaleString()}
+                      </span>
                     </div>
-                    <span className="text-xs text-[var(--muted-foreground)]">
-                      {new Date(item.createdAt).toLocaleString()}
-                    </span>
-                  </div>
-                  {!item.readAt && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => markReadMutation.mutate(item.id)}
-                      disabled={markReadMutation.isPending}
-                      className="text-xs min-h-[24px] min-w-[24px]"
-                      aria-label={`Mark "${item.title}" as read`}
-                    >
-                      Mark read
-                    </Button>
-                  )}
-                </CardHeader>
-                <CardContent className="p-4 pt-1 space-y-2">
-                  <p className="text-sm text-[var(--foreground)]">{item.message}</p>
-                  {item.link && (
-                    <Link
-                      href={item.link}
-                      className="inline-flex min-h-[24px] items-center text-xs font-semibold text-[var(--primary)] hover:underline"
-                    >
-                      View Report Details &rarr;
-                    </Link>
-                  )}
-                </CardContent>
-              </GlassCard>
-            </li>
-          ))}
-        </ul>
+                    {!item.readAt && (
+                      <GlassButton
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => markReadMutation.mutate(item.id)}
+                        disabled={markReadMutation.isPending}
+                        className="text-xs min-h-[24px] min-w-[24px]"
+                        aria-label={`Mark "${item.title}" as read`}
+                      >
+                        Mark read
+                      </GlassButton>
+                    )}
+                  </CardHeader>
+                  <CardContent className="p-4 pt-1 space-y-2">
+                    <p className="text-sm text-[var(--foreground)]">{item.message}</p>
+                    {item.link && (
+                      <Link
+                        href={item.link}
+                        className="inline-flex min-h-[24px] items-center text-xs font-semibold text-[var(--primary)] hover:underline glass-link"
+                      >
+                        View Report Details &rarr;
+                      </Link>
+                    )}
+                  </CardContent>
+                </GlassCard>
+              </li>
+            ))}
+          </ul>
+        </GlassScrollArea>
       )}
 
       {data &&

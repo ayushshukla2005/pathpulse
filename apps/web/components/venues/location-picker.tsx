@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Crosshair, MapPin, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { GlassPanel } from "@/components/ui/glass";
+import { GlassButton, GlassPanel } from "@/components/ui/glass";
 import { validateLatitude, validateLongitude } from "@pathpulse/validation";
 
 interface LocationCoordinates {
@@ -128,16 +127,16 @@ export function LocationPicker({ location, onLocationChange, onAnnounce }: Locat
       </div>
 
       <div className="space-y-4">
-        <Button
+        <GlassButton
           type="button"
-          variant="outline"
+          variant="secondary"
           onClick={handleUseCurrentLocation}
           disabled={isLocating}
-          className="w-full flex items-center justify-center gap-2 text-sm font-semibold"
+          className="w-full flex items-center justify-center gap-2 text-sm font-semibold min-h-[36px]"
         >
           <Crosshair className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{isLocating ? "Detecting location..." : "Use my current location"}</span>
-        </Button>
+        </GlassButton>
 
         {geoError && (
           <div
@@ -204,9 +203,13 @@ export function LocationPicker({ location, onLocationChange, onAnnounce }: Locat
             </div>
           )}
 
-          <Button type="submit" variant="secondary" className="w-full text-xs font-semibold py-1.5">
+          <GlassButton
+            type="submit"
+            variant="secondary"
+            className="w-full text-xs font-semibold py-1.5 min-h-[36px]"
+          >
             Apply coordinates
-          </Button>
+          </GlassButton>
         </form>
 
         {location && (

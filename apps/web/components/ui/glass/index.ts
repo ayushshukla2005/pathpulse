@@ -6,4 +6,6 @@ export * from "./glass-badge";
 export * from "./glass-dialog";
 export * from "./glass-pagination";
 export * from "./glass-checkbox";
+export * from "./glass-scroll-area";
+export * from "./glass-select";
 export * from "./use-glass-fallback";

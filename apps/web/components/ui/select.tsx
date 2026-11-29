@@ -11,7 +11,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       <div className="relative w-full">
         <select
           className={cn(
-            "flex h-11 w-full rounded-md border-2 border-[var(--input)] bg-[var(--background)] px-3 py-2 text-base text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50 appearance-none pr-8 cursor-pointer",
+            "flex h-11 w-full rounded-md border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3 py-2 text-base text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50 appearance-none pr-8 cursor-pointer glass-select",
             error && "border-[var(--destructive)]",
             className,
           )}

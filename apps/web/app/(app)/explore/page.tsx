@@ -7,7 +7,7 @@ import { getVenues } from "@/lib/api/venues";
 import { FilterPanel } from "@/components/venues/filter-panel";
 import { LocationPicker } from "@/components/venues/location-picker";
 import { VenueList } from "@/components/venues/venue-list";
-import { Button } from "@/components/ui/button";
+import { GlassButton, GlassCard } from "@/components/ui/glass";
 import { computeVerificationSummary } from "@pathpulse/validation";
 import { AlertCircle, Map, RefreshCw } from "lucide-react";
 
@@ -117,27 +117,32 @@ export default function ExplorePage() {
           />
 
           <div className="block lg:hidden">
-            <Button
+            <GlassButton
               type="button"
-              variant="outline"
+              variant="secondary"
               onClick={() => setIsMapCollapsedMobile((prev) => !prev)}
               aria-expanded={!isMapCollapsedMobile}
               aria-controls="mobile-map-panel"
-              className="w-full flex items-center justify-center gap-2"
+              className="w-full flex items-center justify-center gap-2 min-h-[36px]"
             >
               <Map className="h-4 w-4" aria-hidden="true" />
               <span>
                 {isMapCollapsedMobile ? "Show supplementary map" : "Hide supplementary map"}
               </span>
-            </Button>
+            </GlassButton>
             {!isMapCollapsedMobile && (
-              <div id="mobile-map-panel" className="mt-4 h-[350px]">
-                <VenueMap
-                  venues={venues}
-                  selectedVenueId={selectedVenueId}
-                  onSelectVenue={(id) => setSelectedVenueId(id)}
-                />
-              </div>
+              <GlassCard id="mobile-map-panel" className="mt-4 p-0 overflow-hidden">
+                <div className="px-3 py-2 border-b border-[var(--border)] bg-[var(--card)]/50">
+                  <h2 className="text-xs font-bold text-[var(--foreground)] tracking-wide">Map</h2>
+                </div>
+                <div className="h-[320px] w-full">
+                  <VenueMap
+                    venues={venues}
+                    selectedVenueId={selectedVenueId}
+                    onSelectVenue={(id) => setSelectedVenueId(id)}
+                  />
+                </div>
+              </GlassCard>
             )}
           </div>
 
@@ -156,15 +161,15 @@ export default function ExplorePage() {
                 <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                   {error instanceof Error ? error.message : "An unexpected network error occurred."}
                 </p>
-                <Button
+                <GlassButton
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => refetch()}
-                  className="mt-4 inline-flex items-center gap-2"
+                  className="mt-4 inline-flex items-center gap-2 min-h-[36px]"
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   <span>Retry search</span>
-                </Button>
+                </GlassButton>
               </div>
             ) : (
               <VenueList
@@ -180,11 +185,18 @@ export default function ExplorePage() {
 
         <div className="hidden lg:col-span-6 lg:block">
           <div className="sticky top-20 h-[calc(100vh-6rem)] min-h-[500px]">
-            <VenueMap
-              venues={venues}
-              selectedVenueId={selectedVenueId}
-              onSelectVenue={(id) => setSelectedVenueId(id)}
-            />
+            <GlassCard className="h-full flex flex-col p-0 overflow-hidden shadow-sm">
+              <div className="px-4 py-3 border-b border-[var(--border)] bg-[var(--card)]/50">
+                <h2 className="text-sm font-bold text-[var(--foreground)] tracking-wide">Map</h2>
+              </div>
+              <div className="flex-1 relative w-full h-full min-h-0">
+                <VenueMap
+                  venues={venues}
+                  selectedVenueId={selectedVenueId}
+                  onSelectVenue={(id) => setSelectedVenueId(id)}
+                />
+              </div>
+            </GlassCard>
           </div>
         </div>
       </div>

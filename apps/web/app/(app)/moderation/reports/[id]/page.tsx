@@ -16,7 +16,7 @@ import {
   ReportWorkflowSummary,
   WorkflowAction,
 } from "@pathpulse/shared-types";
-import { GlassButton, GlassPanel } from "@/components/ui/glass";
+import { GlassButton, GlassPanel, GlassScrollArea } from "@/components/ui/glass";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   confirmResolution,
@@ -523,7 +523,7 @@ export default function ModeratorReportReviewPage() {
                 No previous state transitions recorded.
               </p>
             ) : (
-              <div className="overflow-x-auto">
+              <GlassScrollArea ariaLabel="Audit log entries" className="overflow-x-auto">
                 <table className="w-full text-left text-sm" aria-label="Report audit timeline">
                   <thead>
                     <tr className="border-b text-xs uppercase text-[var(--muted-foreground)]">
@@ -560,7 +560,7 @@ export default function ModeratorReportReviewPage() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </GlassScrollArea>
             )}
           </GlassPanel>
         </div>

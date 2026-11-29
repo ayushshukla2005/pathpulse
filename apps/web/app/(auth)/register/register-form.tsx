@@ -7,10 +7,9 @@ import { useAuth } from "@/lib/auth/auth-context";
 import { validateSafeNextPath } from "@/lib/auth/safe-redirect";
 import { PASSWORD_RULE_DESCRIPTION, validatePassword, isValidEmail } from "@pathpulse/validation";
 import { UserPlus } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { GlassCard } from "@/components/ui/glass";
+import { GlassButton, GlassCard } from "@/components/ui/glass";
 import {
   CardContent,
   CardDescription,
@@ -204,15 +203,20 @@ export function RegisterForm() {
         </CardContent>
 
         <CardFooter className="flex flex-col space-y-4">
-          <Button type="submit" className="w-full" disabled={isSubmitting}>
+          <GlassButton
+            type="submit"
+            variant="primary"
+            className="w-full min-h-[44px]"
+            disabled={isSubmitting}
+          >
             {isSubmitting ? "Creating Account..." : "Create Account"}
-          </Button>
+          </GlassButton>
 
           <p className="text-center text-sm text-[var(--muted-foreground)]">
             Already have an account?{" "}
             <Link
               href={rawNext ? `/login?next=${encodeURIComponent(safeNext)}` : "/login"}
-              className="font-semibold text-[var(--primary)] hover:underline"
+              className="font-semibold text-[var(--primary)] hover:underline glass-link"
             >
               Sign in here
             </Link>

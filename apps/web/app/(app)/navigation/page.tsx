@@ -8,7 +8,7 @@ import type { FindRouteRequest, MobilityProfile, RoutePlanResult } from "@pathpu
 import { groupStepsByFloor, validateRouteRequest } from "@pathpulse/validation";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getBuildingMap, postRoute } from "@/lib/api/routes";
-import { GlassCard, GlassPanel, GlassButton } from "@/components/ui/glass";
+import { GlassCard, GlassPanel, GlassButton, GlassSelect } from "@/components/ui/glass";
 import { RouteSummary } from "@/components/navigation/route-summary";
 import { StepList } from "@/components/navigation/step-list";
 import { FloorSelector } from "@/components/navigation/floor-selector";
@@ -298,7 +298,7 @@ function NavigationPlannerInner() {
               >
                 Origin Location
               </label>
-              <select
+              <GlassSelect
                 id="origin-select"
                 value={originNodeId}
                 onChange={(e) => {
@@ -307,9 +307,9 @@ function NavigationPlannerInner() {
                     setValidationErrors((prev) => ({ ...prev, originNodeId: "" }));
                   }
                 }}
-                aria-invalid={!!validationErrors.originNodeId}
+                error={!!validationErrors.originNodeId}
                 aria-describedby={validationErrors.originNodeId ? "origin-error" : undefined}
-                className="mt-1.5 block w-full rounded-lg border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3 py-2 text-sm text-[var(--foreground)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] min-h-[40px]"
+                className="mt-1.5 min-h-[40px]"
               >
                 <option value="">Select starting node...</option>
                 {sortedNodes.map((n) => {
@@ -320,7 +320,7 @@ function NavigationPlannerInner() {
                     </option>
                   );
                 })}
-              </select>
+              </GlassSelect>
               {validationErrors.originNodeId && (
                 <p
                   id="origin-error"
@@ -338,7 +338,7 @@ function NavigationPlannerInner() {
               >
                 Destination Location
               </label>
-              <select
+              <GlassSelect
                 id="destination-select"
                 value={destinationNodeId}
                 onChange={(e) => {
@@ -347,11 +347,11 @@ function NavigationPlannerInner() {
                     setValidationErrors((prev) => ({ ...prev, destinationNodeId: "" }));
                   }
                 }}
-                aria-invalid={!!validationErrors.destinationNodeId}
+                error={!!validationErrors.destinationNodeId}
                 aria-describedby={
                   validationErrors.destinationNodeId ? "destination-error" : undefined
                 }
-                className="mt-1.5 block w-full rounded-lg border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3 py-2 text-sm text-[var(--foreground)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] min-h-[40px]"
+                className="mt-1.5 min-h-[40px]"
               >
                 <option value="">Select destination node...</option>
                 {sortedNodes.map((n) => {
@@ -362,7 +362,7 @@ function NavigationPlannerInner() {
                     </option>
                   );
                 })}
-              </select>
+              </GlassSelect>
               {validationErrors.destinationNodeId && (
                 <p
                   id="destination-error"
@@ -380,20 +380,20 @@ function NavigationPlannerInner() {
               >
                 Mobility Profile
               </label>
-              <select
+              <GlassSelect
                 id="profile-select"
                 value={profile}
                 onChange={(e) => handleProfileChange(e.target.value as MobilityProfile)}
-                aria-invalid={!!validationErrors.profile}
+                error={!!validationErrors.profile}
                 aria-describedby={validationErrors.profile ? "profile-error" : undefined}
-                className="mt-1.5 block w-full rounded-lg border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3 py-2 text-sm text-[var(--foreground)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] min-h-[40px]"
+                className="mt-1.5 min-h-[40px]"
               >
                 {PROFILE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label}
                   </option>
                 ))}
-              </select>
+              </GlassSelect>
               {validationErrors.profile && (
                 <p
                   id="profile-error"
