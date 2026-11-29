@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { GlassCard } from "@/components/ui/glass";
+import { GlassCard, GlassPagination } from "@/components/ui/glass";
 import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getNotifications, markNotificationRead } from "@/lib/api/notifications";
 
@@ -177,6 +177,17 @@ export default function NotificationsPage() {
           ))}
         </ul>
       )}
+
+      {data &&
+        (data as unknown as { totalPages?: number }).totalPages &&
+        Number((data as unknown as { totalPages: number }).totalPages) > 1 && (
+          <GlassPagination
+            currentPage={Number((data as unknown as { page?: number }).page || 1)}
+            totalPages={Number((data as unknown as { totalPages: number }).totalPages)}
+            onPageChange={() => {}}
+            ariaLabel="Notifications pagination"
+          />
+        )}
     </main>
   );
 }

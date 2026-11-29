@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getVenueById } from "@/lib/api/venues";
 import { formatSourceText } from "@/lib/utils";
 import { FacilityGroup } from "@/components/venues/facility-group";
+import { VerificationPopover } from "@/components/venues/verification-popover";
 import { Button } from "@/components/ui/button";
 import { GlassCard } from "@/components/ui/glass";
 import {
@@ -129,13 +130,18 @@ export default function VenueDetailPage({ params }: VenuePageProps) {
 
       <section aria-labelledby="legend-heading" className="mb-8">
         <GlassCard className="p-5 shadow-sm">
-          <h2 id="legend-heading" className="text-base font-bold text-[var(--foreground)]">
-            Facility Verification Legend
-          </h2>
-          <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-            PathPulse explicitly verifies facility accessibility so that you can navigate with
-            confidence.
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="legend-heading" className="text-base font-bold text-[var(--foreground)]">
+                Facility Verification Legend
+              </h2>
+              <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+                PathPulse explicitly verifies facility accessibility so that you can navigate with
+                confidence.
+              </p>
+            </div>
+            <VerificationPopover />
+          </div>
 
           <ul role="list" className="mt-4 grid gap-3 sm:grid-cols-3">
             <li className="flex items-start gap-2.5 rounded-md border border-emerald-700 bg-emerald-50/60 p-3 text-xs dark:border-emerald-500 dark:bg-emerald-950/30">

@@ -3,6 +3,14 @@
 import * as React from "react";
 import { Accessibility } from "lucide-react";
 import { useA11y, TextScaleOption } from "@/lib/a11y/a11y-context";
+import { GlassButton, GlassCheckbox } from "@/components/ui/glass";
+
+const SCALE_OPTIONS: { scale: TextScaleOption; text: string }[] = [
+  { scale: "0.875", text: "Small" },
+  { scale: "1", text: "Default" },
+  { scale: "1.25", text: "Large" },
+  { scale: "1.5", text: "Extra large" },
+];
 
 export function AccessibilityMenu() {
   const { preferences, setTextScale, setHighContrast, setReducedMotion } = useA11y();
@@ -19,29 +27,64 @@ export function AccessibilityMenu() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
-  const currentScaleOption: TextScaleOption =
+  const currentIndex =
     preferences.textScale === 0.875
-      ? "0.875"
+      ? 0
       : preferences.textScale === 1.25
-        ? "1.25"
+        ? 2
         : preferences.textScale === 1.5
-          ? "1.5"
-          : "1";
+          ? 3
+          : 1;
+
+  const currentValuetext = SCALE_OPTIONS[currentIndex]?.text ?? "Default";
+
+  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value;
+    if (raw === "0.875" || raw === "0") {
+      setTextScale("0.875");
+    } else if (raw === "1.25" || raw === "2") {
+      setTextScale("1.25");
+    } else if (raw === "1.5" || raw === "3") {
+      setTextScale("1.5");
+    } else {
+      setTextScale("1");
+    }
+  };
+
+  const handleSliderKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const nextIdx = Math.min(SCALE_OPTIONS.length - 1, currentIndex + 1);
+      const targetOption = SCALE_OPTIONS[nextIdx];
+      if (targetOption) {
+        setTextScale(targetOption.scale);
+      }
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      e.preventDefault();
+      const prevIdx = Math.max(0, currentIndex - 1);
+      const targetOption = SCALE_OPTIONS[prevIdx];
+      if (targetOption) {
+        setTextScale(targetOption.scale);
+      }
+    }
+  };
 
   return (
     <div className="relative inline-block text-left" ref={containerRef}>
-      <button
+      <GlassButton
         type="button"
         id="a11y-menu-button"
         aria-haspopup="true"
         aria-expanded={isOpen}
         aria-controls="a11y-menu-panel"
+        size="sm"
+        variant="secondary"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] cursor-pointer shadow-xs"
+        className="min-h-[36px]"
       >
         <Accessibility className="mr-2 h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
         <span>Accessibility</span>
-      </button>
+      </GlassButton>
 
       {isOpen && (
         <div
@@ -52,20 +95,30 @@ export function AccessibilityMenu() {
         >
           <div className="space-y-4">
             <div>
-              <label htmlFor="a11y-text-size-select" className="block text-sm font-semibold mb-1">
-                Text Size
-              </label>
-              <select
-                id="a11y-text-size-select"
-                value={currentScaleOption}
-                onChange={(e) => setTextScale(e.target.value as TextScaleOption)}
-                className="w-full h-10 rounded-md border border-[var(--input)] bg-[var(--background)] px-2 text-sm text-[var(--foreground)]"
-              >
-                <option value="0.875">Small (87.5%)</option>
-                <option value="1">Default (100%)</option>
-                <option value="1.25">Large (125%)</option>
-                <option value="1.5">Extra Large (150%)</option>
-              </select>
+              <div className="flex items-center justify-between mb-1">
+                <label htmlFor="a11y-text-size-slider" className="block text-sm font-semibold">
+                  Text Size
+                </label>
+                <span className="text-xs font-medium text-[var(--muted-foreground)]">
+                  {currentValuetext}
+                </span>
+              </div>
+              <input
+                type="range"
+                id="a11y-text-size-slider"
+                min="0"
+                max="3"
+                step="1"
+                value={currentIndex}
+                onChange={handleSliderChange}
+                onKeyDown={handleSliderKeyDown}
+                aria-label="Text Size"
+                aria-valuemin={0}
+                aria-valuemax={3}
+                aria-valuenow={currentIndex}
+                aria-valuetext={currentValuetext}
+                className="w-full h-2 rounded-lg bg-[var(--muted)] border border-[var(--glass-border)] cursor-pointer accent-[var(--primary)]"
+              />
             </div>
 
             <div className="flex items-center justify-between">
@@ -75,12 +128,10 @@ export function AccessibilityMenu() {
               >
                 High Contrast
               </label>
-              <input
+              <GlassCheckbox
                 id="a11y-high-contrast-toggle"
-                type="checkbox"
                 checked={preferences.highContrast}
                 onChange={(e) => setHighContrast(e.target.checked)}
-                className="h-5 w-5 rounded border border-[var(--border)] cursor-pointer accent-[var(--primary)]"
               />
             </div>
 
@@ -91,12 +142,10 @@ export function AccessibilityMenu() {
               >
                 Reduced Motion
               </label>
-              <input
+              <GlassCheckbox
                 id="a11y-reduced-motion-toggle"
-                type="checkbox"
                 checked={preferences.reducedMotion}
                 onChange={(e) => setReducedMotion(e.target.checked)}
-                className="h-5 w-5 rounded border border-[var(--border)] cursor-pointer accent-[var(--primary)]"
               />
             </div>
           </div>

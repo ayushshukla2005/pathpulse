@@ -1,9 +1,11 @@
 import Link from "next/link";
 import React from "react";
+import { OsmAnnouncementBanner } from "@/components/marketing/osm-announcement-banner";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex-1 flex flex-col">
+      <OsmAnnouncementBanner />
       <nav
         aria-label="Public section navigation"
         className="border-b border-[var(--border)] bg-[var(--muted)]/50 px-4 py-2 text-sm"

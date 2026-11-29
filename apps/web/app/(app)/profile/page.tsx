@@ -6,7 +6,7 @@ import type { MobilityProfile } from "@pathpulse/shared-types";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useA11y, TextScaleOption } from "@/lib/a11y/a11y-context";
 import { apiClient } from "@/lib/api/client";
-import { GlassCard, GlassPanel, GlassButton } from "@/components/ui/glass";
+import { GlassCard, GlassPanel, GlassButton, GlassCheckbox } from "@/components/ui/glass";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 
@@ -310,12 +310,10 @@ export default function ProfilePage() {
 
               <div className="space-y-4 pt-2 border-t border-[var(--border)]">
                 <div className="flex items-center space-x-3">
-                  <input
+                  <GlassCheckbox
                     id="pref-avoid-stairs"
-                    type="checkbox"
                     checked={avoidStairs}
                     onChange={(e) => setAvoidStairs(e.target.checked)}
-                    className="h-5 w-5 rounded border-2 border-[var(--border)] cursor-pointer"
                   />
                   <Label htmlFor="pref-avoid-stairs" className="cursor-pointer font-medium">
                     Strictly Avoid Stairs (Always route via ramps and operational elevators)
@@ -323,12 +321,10 @@ export default function ProfilePage() {
                 </div>
 
                 <div className="flex items-center space-x-3">
-                  <input
+                  <GlassCheckbox
                     id="pref-voice-guidance"
-                    type="checkbox"
                     checked={preferVoiceGuidance}
                     onChange={(e) => setPreferVoiceGuidance(e.target.checked)}
-                    className="h-5 w-5 rounded border-2 border-[var(--border)] cursor-pointer"
                   />
                   <Label htmlFor="pref-voice-guidance" className="cursor-pointer font-medium">
                     Prefer Voice Guidance (Audio cues at upcoming transitions)
@@ -367,12 +363,10 @@ export default function ProfilePage() {
 
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
-                  <input
+                  <GlassCheckbox
                     id="pref-high-contrast"
-                    type="checkbox"
                     checked={highContrastVal}
                     onChange={(e) => setHighContrastVal(e.target.checked)}
-                    className="h-5 w-5 rounded border-2 border-[var(--border)] cursor-pointer"
                   />
                   <Label htmlFor="pref-high-contrast" className="cursor-pointer font-medium">
                     High Contrast Display Theme (Maximum legibility 21:1 ratio)

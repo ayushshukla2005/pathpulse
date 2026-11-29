@@ -101,4 +101,37 @@ describe("AccessibilityMenu Component", () => {
     const liveRegion = document.getElementById("a11y-live-region");
     expect(liveRegion).toHaveTextContent(/reduced motion enabled/i);
   });
+
+  it("displays correct aria-valuetext and navigates with arrow keys", async () => {
+    render(
+      <A11yProvider>
+        <AccessibilityMenu />
+      </A11yProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /accessibility/i }));
+    const slider = screen.getByRole("slider", { name: /text size/i });
+
+    expect(slider).toHaveAttribute("aria-valuetext", "Default");
+
+    fireEvent.keyDown(slider, { key: "ArrowRight" });
+    await waitFor(() => {
+      expect(slider).toHaveAttribute("aria-valuetext", "Large");
+    });
+
+    fireEvent.keyDown(slider, { key: "ArrowRight" });
+    await waitFor(() => {
+      expect(slider).toHaveAttribute("aria-valuetext", "Extra large");
+    });
+
+    fireEvent.keyDown(slider, { key: "ArrowLeft" });
+    await waitFor(() => {
+      expect(slider).toHaveAttribute("aria-valuetext", "Large");
+    });
+
+    fireEvent.change(slider, { target: { value: "0" } });
+    await waitFor(() => {
+      expect(slider).toHaveAttribute("aria-valuetext", "Small");
+    });
+  });
 });

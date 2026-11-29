@@ -16,8 +16,7 @@ import {
   ReportWorkflowSummary,
   WorkflowAction,
 } from "@pathpulse/shared-types";
-import { Button } from "@/components/ui/button";
-import { GlassPanel } from "@/components/ui/glass";
+import { GlassButton, GlassPanel } from "@/components/ui/glass";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   confirmResolution,
@@ -268,11 +267,7 @@ export default function ModeratorReportReviewPage() {
   };
 
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="container mx-auto max-w-5xl px-4 py-8 focus:outline-none space-y-8"
-    >
+    <main id="main-content" tabIndex={-1} className="w-full focus:outline-none space-y-8">
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
@@ -588,11 +583,11 @@ export default function ModeratorReportReviewPage() {
               ) : (
                 <div className="space-y-2" role="group" aria-label="Workflow actions">
                   {allowedActions.map((item) => (
-                    <Button
+                    <GlassButton
                       key={item.action}
                       type="button"
-                      variant={item.action === "REJECT" ? "outline" : "default"}
-                      className="w-full justify-center font-bold"
+                      variant={item.action === "REJECT" ? "secondary" : "primary"}
+                      className="w-full justify-center font-bold min-h-[36px]"
                       onClick={() => handleActionClick(item)}
                       disabled={
                         reviewMutation.isPending ||
@@ -603,7 +598,7 @@ export default function ModeratorReportReviewPage() {
                       }
                     >
                       {item.label}
-                    </Button>
+                    </GlassButton>
                   ))}
                 </div>
               )}
@@ -643,21 +638,27 @@ export default function ModeratorReportReviewPage() {
                     )}
                   </div>
                   <div className="flex gap-2">
-                    <Button type="submit" size="sm" className="font-bold flex-1">
+                    <GlassButton
+                      type="submit"
+                      size="sm"
+                      variant="primary"
+                      className="font-bold flex-1 min-h-[36px]"
+                    >
                       Confirm {activeReasonAction}
-                    </Button>
-                    <Button
+                    </GlassButton>
+                    <GlassButton
                       type="button"
-                      variant="outline"
+                      variant="secondary"
                       size="sm"
                       onClick={() => {
                         setActiveReasonAction(null);
                         setReasonInput("");
                         setReasonError("");
                       }}
+                      className="min-h-[36px]"
                     >
                       Cancel
-                    </Button>
+                    </GlassButton>
                   </div>
                 </form>
               )}

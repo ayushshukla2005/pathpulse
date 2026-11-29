@@ -160,6 +160,7 @@ header.glass-panel {
   .glass-button,
   .glass-input,
   .glass-badge,
+  .glass-checkbox,
   header.glass-panel {
     background-color: var(--card) !important;
     backdrop-filter: none !important;
@@ -176,6 +177,7 @@ header.glass-panel {
 [data-theme="high-contrast"] .glass-button,
 [data-theme="high-contrast"] .glass-input,
 [data-theme="high-contrast"] .glass-badge,
+[data-theme="high-contrast"] .glass-checkbox,
 [data-theme="high-contrast"] header.glass-panel {
   background-color: var(--card) !important;
   backdrop-filter: none !important;

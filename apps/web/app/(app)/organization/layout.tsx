@@ -61,33 +61,39 @@ function OrganizationLayoutContent({ children }: { children: React.ReactNode }) 
         </div>
       </div>
 
-      <nav
-        aria-label="Organization navigation"
-        className="mb-8 flex space-x-2 border-b border-[var(--border)] pb-2"
-      >
-        {tabs.map((tab) => {
-          const isActive =
-            tab.href === "/organization"
-              ? pathname === "/organization"
-              : pathname.startsWith(tab.href);
-          return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              className={`rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
-                isActive
-                  ? "border-b-2 border-[var(--primary)] bg-[var(--muted)] text-[var(--foreground)]"
-                  : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-              }`}
-              aria-current={isActive ? "page" : undefined}
-            >
-              {tab.label}
-            </Link>
-          );
-        })}
-      </nav>
+      <div className="flex flex-col md:flex-row gap-6">
+        <aside className="w-full md:w-64 shrink-0">
+          <nav aria-label="Section navigation" className="glass-panel p-4 rounded-xl space-y-1">
+            <div className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+              Menu
+            </div>
+            {tabs.map((tab) => {
+              const isActive =
+                tab.href === "/organization"
+                  ? pathname === "/organization"
+                  : pathname.startsWith(tab.href);
+              return (
+                <Link
+                  key={tab.href}
+                  href={tab.href}
+                  className={`block rounded-lg px-3 py-2 text-sm font-semibold transition-colors min-h-[36px] flex items-center ${
+                    isActive
+                      ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                      : "text-[var(--foreground)] hover:bg-[var(--muted)]"
+                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {tab.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </aside>
 
-      <main id="main-content">{children}</main>
+        <main id="main-content" className="flex-1 min-w-0">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

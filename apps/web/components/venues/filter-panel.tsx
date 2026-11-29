@@ -1,6 +1,6 @@
 import { RADIUS_OPTIONS } from "@pathpulse/validation";
 import { Filter } from "lucide-react";
-import { GlassPanel } from "@/components/ui/glass";
+import { GlassCheckbox, GlassPanel } from "@/components/ui/glass";
 
 interface FilterPanelProps {
   category: string;
@@ -100,13 +100,12 @@ export function FilterPanel({
             htmlFor="step-free-filter"
             className="flex cursor-pointer items-center gap-2.5 rounded-md border-2 border-[var(--border)] bg-[var(--muted)]/40 p-2.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--muted)]"
           >
-            <input
-              type="checkbox"
+            <GlassCheckbox
               id="step-free-filter"
               name="stepFreeOnly"
               checked={stepFreeOnly}
               onChange={(e) => onStepFreeOnlyChange(e.target.checked)}
-              className="h-4 w-4 rounded border-2 border-[var(--border)] text-[var(--primary)] focus:ring-[var(--ring)] focus:ring-offset-2"
+              className="h-4 w-4"
             />
             <span>Has verified step-free entrance</span>
           </label>

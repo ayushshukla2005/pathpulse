@@ -4,4 +4,6 @@ export * from "./glass-button";
 export * from "./glass-input";
 export * from "./glass-badge";
 export * from "./glass-dialog";
+export * from "./glass-pagination";
+export * from "./glass-checkbox";
 export * from "./use-glass-fallback";

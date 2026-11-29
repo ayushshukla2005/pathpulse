@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { REPORT_CATEGORY_LABELS, REPORT_STATUS_LABELS } from "@pathpulse/validation";
 import { getMyReports } from "@/lib/api/reports";
-import { GlassCard } from "@/components/ui/glass";
+import { GlassButton, GlassCard, GlassPagination } from "@/components/ui/glass";
 
 export default function MyReportsPage() {
   const [page, setPage] = React.useState(1);
@@ -34,12 +34,14 @@ export default function MyReportsPage() {
               Track the status and progress of accessibility barriers you have submitted.
             </p>
           </div>
-          <Link
-            href="/reports/new"
-            className="inline-flex items-center justify-center rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] px-4 py-2 text-sm font-semibold hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] self-start sm:self-auto min-h-[36px]"
+          <GlassButton
+            asChild
+            variant="primary"
+            size="sm"
+            className="min-h-[36px] self-start sm:self-auto"
           >
-            Report a Barrier
-          </Link>
+            <Link href="/reports/new">Report a Barrier</Link>
+          </GlassButton>
         </div>
 
         {isLoading && (
@@ -65,12 +67,9 @@ export default function MyReportsPage() {
                 You have not submitted any accessibility reports yet. If you encounter a broken
                 lift, blocked ramp, or inaccessible entrance, let us know!
               </p>
-              <Link
-                href="/reports/new"
-                className="inline-flex items-center justify-center rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] px-5 py-2.5 font-semibold hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] min-h-[44px]"
-              >
-                Submit Your First Report
-              </Link>
+              <GlassButton asChild variant="primary" size="lg" className="min-h-[44px]">
+                <Link href="/reports/new">Submit Your First Report</Link>
+              </GlassButton>
             </div>
           </GlassCard>
         )}
@@ -135,12 +134,14 @@ export default function MyReportsPage() {
                           </div>
                         </div>
 
-                        <Link
-                          href={`/reports/${report.id}`}
-                          className="inline-flex items-center justify-center rounded-md border border-[var(--glass-border)] bg-[var(--glass-surface)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] shrink-0 self-start sm:self-center min-h-[36px]"
+                        <GlassButton
+                          asChild
+                          variant="secondary"
+                          size="sm"
+                          className="min-h-[36px] shrink-0 self-start sm:self-center"
                         >
-                          View Details
-                        </Link>
+                          <Link href={`/reports/${report.id}`}>View Details</Link>
+                        </GlassButton>
                       </div>
                     </GlassCard>
                   </li>
@@ -149,30 +150,12 @@ export default function MyReportsPage() {
             </ul>
 
             {data && data.totalPages > 1 && (
-              <nav
-                aria-label="Pagination Navigation"
-                className="flex justify-between items-center pt-4"
-              >
-                <button
-                  type="button"
-                  disabled={page <= 1}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="rounded-md border border-[var(--glass-border)] bg-[var(--glass-surface)] px-4 py-2 text-sm font-semibold disabled:opacity-50 min-h-[36px]"
-                >
-                  Previous
-                </button>
-                <span className="text-sm text-[var(--muted-foreground)]">
-                  Page {page} of {data.totalPages}
-                </span>
-                <button
-                  type="button"
-                  disabled={page >= data.totalPages}
-                  onClick={() => setPage((p) => p + 1)}
-                  className="rounded-md border border-[var(--glass-border)] bg-[var(--glass-surface)] px-4 py-2 text-sm font-semibold disabled:opacity-50 min-h-[36px]"
-                >
-                  Next
-                </button>
-              </nav>
+              <GlassPagination
+                currentPage={page}
+                totalPages={data.totalPages}
+                onPageChange={(p) => setPage(p)}
+                ariaLabel="Pagination Navigation"
+              />
             )}
           </div>
         )}

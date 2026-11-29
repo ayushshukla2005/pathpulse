@@ -7,7 +7,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getOrganizationFacilities, updateFacilityStatus } from "@/lib/api/organizations";
 import { useBuildingRealtime } from "@/lib/hooks/use-building-realtime";
 import { useOrganization } from "../../../organization-context";
-import { GlassBadge, GlassButton, GlassDialog, GlassPanel } from "@/components/ui/glass";
+import {
+  GlassBadge,
+  GlassButton,
+  GlassDialog,
+  GlassPagination,
+  GlassPanel,
+} from "@/components/ui/glass";
 import {
   FacilityType,
   OperationalStatus,
@@ -129,15 +135,17 @@ function FacilityRow({
             </select>
           </div>
 
-          <button
+          <GlassButton
             ref={saveButtonRef}
             type="button"
+            size="sm"
+            variant="primary"
             onClick={handleSave}
             disabled={!hasChanges || isSaving}
-            className="rounded-md border-2 border-transparent bg-[var(--primary)] px-3 py-1 text-xs font-semibold text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 min-h-[24px]"
+            className="text-xs min-h-[24px]"
           >
             {isSaving ? "Saving..." : "Save"}
-          </button>
+          </GlassButton>
 
           {saveSuccess ? (
             <span
@@ -205,6 +213,7 @@ export default function BuildingFacilitiesPage() {
   const buildingId = (params?.id as string) || "";
   const { orgId } = useOrganization();
   const queryClient = useQueryClient();
+  const [page, setPage] = React.useState(1);
 
   const {
     data: facilitiesData,
@@ -213,8 +222,8 @@ export default function BuildingFacilitiesPage() {
     error,
     refetch,
   } = useQuery({
-    queryKey: ["organization-facilities", orgId, buildingId],
-    queryFn: () => getOrganizationFacilities(orgId, { buildingId, limit: 100 }),
+    queryKey: ["organization-facilities", orgId, buildingId, page],
+    queryFn: () => getOrganizationFacilities(orgId, { buildingId, page, limit: 100 }),
     enabled: Boolean(orgId && buildingId),
   });
 
@@ -496,6 +505,17 @@ export default function BuildingFacilitiesPage() {
           })}
         </div>
       )}
+      {facilitiesData &&
+        facilitiesData.total &&
+        facilitiesData.limit &&
+        Math.ceil(facilitiesData.total / facilitiesData.limit) > 1 && (
+          <GlassPagination
+            currentPage={page}
+            totalPages={Math.ceil(facilitiesData.total / facilitiesData.limit)}
+            onPageChange={(p) => setPage(p)}
+            ariaLabel="Facilities pagination"
+          />
+        )}
     </div>
   );
 }
